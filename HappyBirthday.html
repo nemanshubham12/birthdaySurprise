@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* BIRTHDAY HEADING */
+.birthday-text{
+  font-family:'Great Vibes', cursive;
+  font-size:3.4rem;
+  margin-top:25px;
+  background:linear-gradient(90deg,#fff,#ffe066,#fff);
+  background-size:200% auto;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:shine 3s linear infinite, float 4s ease-in-out infinite;
+}
+
+/* SPECIAL ONE */
+.special-one{
+  display:inline-block;
+  margin-top:12px;
+  padding:8px 22px;
+  font-size:1.3rem;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  box-shadow:0 0 20px rgba(255,255,255,0.6);
+  animation:pulse 3s infinite;
+}
+
+/* MAIN QUOTE */
+.main-quote{
+  margin:20px auto 30px;
+  max-width:340px;
+  font-size:1.15rem;
+  font-style:italic;
+  line-height:1.6;
+  animation:fadeUp 2s ease;
+}
+
+/* SLIDESHOW */
+.slideshow{
+  width:100%;
+  max-width:360px;
+  margin:25px auto;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(10px);
+  border-radius:22px;
+  padding:10px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+}
+
+.slide{
+  display:none;
+  position:relative;
+  width:100%;
+  height:420px;
+  overflow:hidden;
+  border-radius:18px;
+  animation:slideFade 1.6s ease;
+}
+
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.photo-quote{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  padding:18px;
+  font-size:1.05rem;
+  background:linear-gradient(transparent,rgba(0,0,0,0.65));
+  backdrop-filter:blur(6px);
+}
+
+/* LETTER */
+.letter{
+  max-width:360px;
+  margin:40px auto;
+  padding:22px;
+  background:rgba(255,255,255,0.18);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.3);
+  text-align:left;
+}
+
+.letter h3{
+  font-family:'Great Vibes', cursive;
+  font-size:2rem;
+  margin-bottom:12px;
+}
+
+.letter-content{
+  font-size:1.05rem;
+  line-height:1.7;
+  min-height:200px;
+}
+
+/* SIGNATURE */
+.signature{
+  font-family:'Great Vibes', cursive;
+  font-size:1.8rem;
+  margin-top:15px;
+  text-align:right;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+  animation-delay:0s; /* updated via JS */
+}
+
+/* CLOSING */
+.closing{
+  margin:35px 0 25px;
+  font-size:1.1rem;
+  font-style:italic;
+  opacity:0.9;
+  animation:fadeUp 3s ease;
+}
+
+/* FIREWORKS */
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+  z-index:30;
+}
+
+/* ANIMATIONS */
+@keyframes shine{to{background-position:200% center;}}
+@keyframes float{50%{transform:translateY(-10px);}}
+@keyframes pulse{50%{transform:scale(1.05);}}
+@keyframes slideFade{from{opacity:0;transform:scale(1.1);}to{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;}}
+@keyframes fadeIn{to{opacity:1;}}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="./asset/Happy-birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+  <div class="birthday-text">Happy Birthday</div>
+  <div class="special-one">Rachana ❤️</div>
+
+  <div class="main-quote">
+    You are not just special today, you are always special every single day of my life..✨
+  </div>
+
+  <!-- SLIDESHOW -->
+  <div class="slideshow">
+    <div class="slide">
+      <img src="./asset//IMG-20241222-WA0187.jpg">
+      <div class="photo-quote">Your smile is my favorite place 💖</div>
+    </div>
+    <div class="slide">
+      <img src="./asset/IMG-20250302-WA0009.jpg">
+      <div class="photo-quote">With you, everything feels right ✨</div>
+    </div>
+    <div class="slide">
+      <img src="./asset//IMG_20241104_180934.jpg">
+      <div class="photo-quote">Forever grateful for you 🌸</div>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="letter">
+    <h3>Dear Rachu 💌</h3>
+    <div class="letter-content" id="letterText"></div>
+    <div class="signature" id="signature">— Your Forever Shubham❤️</div>
+  </div>
+
+  <div class="closing">
+    With all my love, today, tomorrow, and forever 💖✨
+  </div>
+
+</div>
+
+<script>
+/* SLIDESHOW */
+let index=0;
+const slides=document.getElementsByClassName("slide");
+function showSlides(){
+  for(let i=0;i<slides.length;i++) slides[i].style.display="none";
+  index++; if(index>slides.length) index=1;
+  slides[index-1].style.display="block";
+  setTimeout(showSlides,3200);
+}
+showSlides();
+
+/* TYPEWRITER LETTER */
+const letter = `On your special day, I just want you to know how deeply grateful I am
+for your presence in my life.
+
+You bring warmth to my darkest days, smiles to my toughest moments,
+and meaning to everything around me.
+
+काही नाती शब्दात मावत नाहीत,
+ती फक्त मनात जपली जातात..
+तू असंच एक सुंदर नातं आहेस..
+
+तुझ्या वाढदिवशी
+देवाकडे एवढंच मागणं —
+तुझ्या आयुष्यातील प्रत्येक दिवस
+सुखाच्या गंधाने भरलेला असो 🌹
+
+Happy Birthday, today and always ❤️`;
+
+let i = 0;
+const speed = 35;
+const target = document.getElementById("letterText");
+const signature = document.getElementById("signature");
+
+function typeWriter(){
+  if(i < letter.length){
+    target.innerHTML += letter.charAt(i) === "\n" ? "<br>" : letter.charAt(i);
+    i++;
+    setTimeout(typeWriter, speed);
+  } else {
+    signature.style.animationDelay = "0s";
+  }
+}
+typeWriter();
+
+/* FIREWORKS */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let particles=[];
+
+// Function to create a firework burst
+function fire(x=null, y=null, count=100){ // increased count from 80 → 100
+  const fx = x !== null ? x : Math.random()*canvas.width;
+  const fy = y !== null ? y : Math.random()*canvas.height/1.3;
+  for(let i=0;i<count;i++){
+    particles.push({
+      x: fx,
+      y: fy,
+      vx: (Math.random()-0.5)*6,
+      vy: (Math.random()-0.5)*6,
+      a: 1,
+      s: Math.random()*2+1
+    });
+  }
+}
+
+// Animate fireworks
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy; p.a-=0.015;
+    ctx.fillStyle=`rgba(255,255,255,${p.a})`;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.s,0,Math.PI*2);
+    ctx.fill();
+    if(p.a<=0) particles.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// CONTINUOUS background fireworks
+setInterval(()=>{ 
+  fire(); 
+  fire(); // added a second burst each interval
+}, 1000); // slightly faster interval from 1.2s → 1s
+
+// RANDOM extra bursts for liveliness
+setInterval(()=>{
+  if(Math.random() > 0.6) fire(Math.random()*canvas.width, Math.random()*canvas.height/1.3, 120);
+}, 2500);
+
+// SCROLL TRIGGER fireworks
+let scrollFired = false;
+window.addEventListener('scroll', () => {
+  if(!scrollFired){
+    const x = Math.random()*canvas.width;
+    const y = Math.random()*canvas.height/1.3;
+    fire(x, y, 180); // bigger burst on scroll
+    scrollFired = true;
+    setTimeout(()=>{scrollFired=false}, 500); 
+  }
+});
+
+window.addEventListener("load", () => {
+  const music = document.getElementById("bgMusic");
+  music.muted = true;
+  music.play().then(() => {
+    music.muted = false;
+  });
+});
+
+document.body.addEventListener("click", function () {
+  const music = document.getElementById("bgMusic");
+  music.play();
+}, { once: true });
+</script>
+
+
+</body>
+</html>
